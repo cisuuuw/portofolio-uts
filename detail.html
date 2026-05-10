@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>About Me</title>
+	<link rel="stylesheet" href="css.css" type="text/css">
+	<link rel="stylesheet" href="styles.css" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+	<style>
+
+    * { 
+		margin: 0; 
+		padding: 0; 
+		box-sizing: border-box; 
+	}
+
+    .page-header { 
+		position: relative; 
+	}
+
+    .page-header img { 
+		width: 100%; 
+		height: 500px; 
+		object-fit: cover; 
+		display: block; 
+	}
+
+    .page-header-overlay {
+      position: absolute; 
+	  inset: 0;
+      background: linear-gradient(to bottom, rgba(61,43,53,0.05), rgba(61,43,53,0.55));
+    }
+
+    .page-header-title {
+      position: absolute; 
+	  bottom: 40px; 
+	  left: 50%; 
+	  transform: translateX(-50%);
+      text-align: center; 
+	  color: #ffffff;
+    }
+
+    .page-header-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .page-header-title p {
+      font-family: 'Pacifico', cursive; font-size: 0.9rem;
+      margin-top: 8px; opacity: 0.9; letter-spacing: 0.1em;
+    }
+
+    .page-content {
+		max-width: 860px; 
+		margin: 0 auto; 
+		padding: 0 5% 80px; 
+	}
+
+    .content-block {
+		padding: 50px 0; 
+		border-bottom: 1px solid #fcd5df; 
+	}
+    .content-block:last-child { 
+		border-bottom: none; 
+	}
+    .content-block.tinted {
+      background: #fdeef3; 
+	  border-radius: 16px;
+      padding: 40px; 
+	  border-bottom: none; 
+	  margin-bottom: 8px;
+    }
+
+    .block-tag {
+      display: inline-block; 
+	  font-family: 'Pacifico', 
+	  cursive;
+      font-size: 0.75rem; 
+	  color: #e8789a;
+      background: #fdeef3; 
+	  border-radius: 50px;
+      padding: 4px 14px; 
+	  margin-bottom: 12px;
+    }
+    .content-block.tinted .block-tag {
+		background: #ffffff; 
+	}
+
+    .content-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); 
+	  font-weight: 700;
+      color: #3d2b35; 
+	  margin-bottom: 16px; 
+	  line-height: 1.25;
+    }
+    .content-block p {
+		font-size: 1rem; 
+		color: #7a4f5e; 
+		line-height: 1.85; 
+		margin-bottom: 12px; 
+	}
+
+    .content-block ul {
+		list-style: none; 
+		padding: 0; 
+		margin-top: 12px; 
+	}
+    .content-block ul li {
+      font-size: 1rem; 
+	  color: #7a4f5e; 
+	  line-height: 1.8;
+      padding: 6px 0 6px 22px; 
+	  position: relative;
+    }
+    .content-block ul li::before {
+      content: '♡'; 
+	  position: absolute; 
+	  left: 0;
+      color: #e8789a; 
+	  font-size: 0.75rem; 
+	  top: 9px;
+    }
+
+    .project-slider {
+      position: relative; 
+	  width: 100%; 
+	  overflow: hidden;
+      border-radius: 16px; 
+	  box-shadow: 0 10px 32px rgba(232,120,154,0.18);
+      margin-top: 16px;
+    }
+    .slider-container {
+		display: flex; 
+		transition: transform 0.5s ease; 
+		width: 300%; 
+	}
+    .slider-slide { 
+		width: 33.33%; 
+		flex-shrink: 0; 
+	}
+    .slider-slide img { 
+		width: 100%; 
+		height: 420px; 
+		object-fit: cover; 
+		display: block; 
+		background-color: #76442d; 
+	}
+    .slider-controls {
+      position: absolute; 
+	  bottom: 16px; 
+	  left: 50%;
+      transform: translateX(-50%); 
+	  display: flex; 
+	  gap: 8px;
+    }
+    .slider-dot { 
+		width: 9px; 
+		height: 9px; 
+		background-color: rgba(255,255,255,0.55); 
+		border-radius: 50%; cursor: pointer; 
+	}
+    .slider-toggle { display: none; }
+    #slide1:checked ~ .slider-container { transform: translateX(0); }
+    #slide2:checked ~ .slider-container { transform: translateX(-33.33%); }
+    #slide3:checked ~ .slider-container { transform: translateX(-66.66%); }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html#contact">contact</a></li>
+      <li class="empty"></li>
+      <li><a href="profil.html">profil</a></li>
+      <li><a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></li>
+      <li>linkedin</li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <img src="assets/images/aboutme.jpeg" alt="About Me">
+    <div class="page-header-overlay"></div>
+    <div class="page-header-title">
+      <h1>About Me</h1>
+    </div>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> <span>/ About Me</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="content-block">
+      <span class="block-tag">✦ intro</span>
+      <h2>About Me</h2>
+      <p>I'm someone who has a strong interest in the visual world, especially photography and photo editing. For me, every image holds a story that can be enhanced through color, light, and the smallest details. With a natural and aesthetic approach, I aim to create visuals that are not only visually appealing, but also meaningful and emotionally engaging.</p>
+    </div>
+
+    <div class="content-block tinted">
+      <span class="block-tag">✦ process</span>
+      <h2>How I Work</h2>
+      <p>In my creative process, I pay close attention to details that are often overlooked such as composition, color tones, and visual balance. My approach usually involves:</p>
+      <ul>
+        <li>Observing the mood and details in each photo</li>
+        <li>Applying color grading that fits the visual character</li>
+        <li>Adjusting lighting to create the right atmosphere</li>
+        <li>Maintaining consistency in editing style</li>
+      </ul>
+      <p style="margin-top:12px;">This process helps me create visuals that feel more alive and distinctive.</p>
+    </div>
+
+    <div class="content-block">
+      <span class="block-tag">✦ background</span>
+      <h2>Background & Personality</h2>
+      <p>I'm currently an Informatics student at UIN Datokarama Palu, which allows me to stay connected with technology and adapt easily to various digital tools. As an INFP, I tend to be highly sensitive to details and have high standards in my work. I'm also known as a perfectionist who can work both independently and within a team. I'm a fast learner when it comes to new things, although I believe consistency comes through continuous practice and experience.</p>
+    </div>
+
+    <div class="content-block tinted">
+      <span class="block-tag">✦ perspective</span>
+      <h2>Creative Perspective</h2>
+      <p>I see visual work as more than just aesthetics it's about creating a feeling and capturing a certain atmosphere. Every detail, from color tones to lighting, plays a role in shaping how an image is experienced. I tend to focus on simplicity, clarity, and emotional depth in my work. Rather than overcomplicating visuals, I prefer refining the small elements that make a piece feel complete and intentional. For me, a good visual is not just something that looks good, but something that feels right.</p>
+    </div>
+
+    <div class="content-block">
+      <span class="block-tag">✦ gallery</span>
+      <h2>Gallery</h2>
+      <div class="project-slider">
+        <input type="radio" name="slider" id="slide1" class="slider-toggle" checked>
+        <input type="radio" name="slider" id="slide2" class="slider-toggle">
+        <input type="radio" name="slider" id="slide3" class="slider-toggle">
+        <div class="slider-container">
+          <div class="slider-slide"><img src="assets/images/aboutme1.jpeg" alt="about me 1"></div>
+          <div class="slider-slide"><img src="assets/images/aboutme2.jpeg" alt="about me 2"></div>
+          <div class="slider-slide"><img src="assets/images/aboutme.jpeg" alt="about me 3"></div>
+        </div>
+        <div class="slider-controls">
+          <label for="slide1" class="slider-dot"></label>
+          <label for="slide2" class="slider-dot"></label>
+          <label for="slide3" class="slider-dot"></label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  	<footer id="contact">
+		<h2>Find me on<br>
+		<a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></h2>	
+		<p>designed by Suci Ramadhani</p>
+		</footer>
+</body>
+	</html>

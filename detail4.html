@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Hobbies</title>
+	<link rel="stylesheet" href="css.css" type="text/css">
+	<link rel="stylesheet" href="styles.css" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+	<style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fdf6ee;
+      font-family: 'Nunito', sans-serif;
+      color: #3d2b35;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 10%;
+      background: linear-gradient(135deg, #fdeef3, #f9ede0);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Pacifico', cursive;
+      font-size: 1rem;
+      color: #e8789a;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem;
+      font-weight: 700;
+      color: #3d2b35;
+      line-height: 1;
+    }
+
+    .hero-title span {
+      color: #e8789a;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: #7a4f5e;
+      font-weight: 300;
+      max-width: 320px;
+      line-height: 1.8;
+    }
+
+    .hero-badge {
+      margin-top: 28px;
+      display: inline-block;
+      background: #e8789a;
+      color: #ffffff;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(232,120,154,0.3);
+    }
+
+    .hero-badge a {
+      color: #f9ede0;
+      text-decoration: none;
+    }
+
+    .hero-icon-wrap {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fcd5df, #fdeef3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 12px 40px rgba(232,120,154,0.2);
+    }
+
+    .intro {
+      padding: 90px 10%;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      background: #fdf6ee;
+      border-top: 4px solid #fcd5df;
+    }
+
+    .intro-text { flex: 1; }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.85rem;
+      color: #e8789a;
+      background: #fdeef3;
+      border-radius: 50px;
+      padding: 6px 18px;
+      margin-bottom: 16px;
+    }
+
+    .intro-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #3d2b35;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .intro-text p {
+      color: #7a4f5e;
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 400px;
+    }
+
+    .mini-tags {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      background: #e8789a;
+      color: #ffffff;
+      border: 1.5px solid #fcd5df;
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .avatar-frame {
+      width: 400px;
+      height: 300px;
+      border-radius: 28px 60px 28px 60px;
+      background: linear-gradient(135deg, #fdeef3, #f9ede0);
+      border: 3px solid #fcd5df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.5rem;
+      box-shadow: 14px 14px 0 #fcd5df;
+      flex-shrink: 0;
+    }
+
+    .avatar-frame img {
+      width: 800px;
+      height: auto;
+      max-width: none;
+  }
+
+    .hobby-section {
+      padding: 80px 10%;
+    }
+
+    .hobby-section.alt  { background: linear-gradient(135deg, #fdeef3, #f9ede0);  border-top: 4px solid #fcd5df;}
+    .hobby-section.main { background: #fdf6ee;  border-top: 4px solid #fcd5df;}
+
+    .hobby-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .hobby-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: #fcd5df;
+      line-height: 1;
+      margin-bottom: -8px;
+    }
+
+    .hobby-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.6rem;
+      color: #e8789a;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      text-shadow: 3px 3px 0 #fcd5df;
+    }
+
+    .hobby-desc {
+      font-size: 1rem;
+      color: #7a4f5e;
+      line-height: 1.9;
+      max-width: 420px;
+      border-left: 3px solid #e8789a;
+      padding-left: 16px;
+    }
+
+    .hobby-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .hobby-pill {
+      background: #e8789a;
+      color: #ffffff;
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ── Kartu Gambar ── */
+    .img-card {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 32px rgba(232,120,154,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Manhwa: grid 2 kolom */
+    .manhwa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .manhwa-grid .img-card:first-child {
+      grid-column: span 2;
+      height: 180px;
+    }
+
+    .manhwa-grid .img-card { height: 130px; }
+
+    .img-card img {
+       width: 100%;
+      height: 100%;
+      object-fit: cover;
+  }
+
+    .game-stack,
+    .movie-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .game-stack  .img-card { height: 210px; }
+    .movie-stack .img-card { height: 210px; }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+        padding: 60px 8% 80px;
+      }
+      .hero-title { font-size: 4rem; }
+      .hero-sub   { max-width: 100%; }
+
+      .intro {
+        flex-direction: column;
+        gap: 36px;
+        padding: 60px 8%;
+      }
+
+      .hobby-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hobby-inner.reverse {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html#contact">contact</a></li>
+      <li class="empty"></li>
+      <li><a href="profil.html">profil</a></li>
+      <li><a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></li>
+      <li>linkedin</li>
+    </ul>
+  </nav>
+
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">`a little about me`</p>
+    <h1 class="hero-title">My<br/><span>Hobbies</span></h1>
+    <p class="hero-sub">A warm corner of the internet where I share the things that bring me joy and fill my free time ♡</p>
+    <div class="hero-badge"> <a href="index.html">Home</a> <span>/ Hobbies</span></div>
+  </div>
+
+  <div class="hero-icon-wrap">
+    <img width="300" height="150" src="assets/images/elemenhobi.png" alt="elemen 1">
+  </div>
+</section>
+
+<section class="intro">
+  <div class="intro-text">
+    <span class="section-tag">✦ Things I Enjoy</span>
+    <h2>Hobbies that make<br/>my heart happy</h2>
+    <p>There are a few hobbies and activities that I enjoy the most in my free time. They help me relax, find inspiration, and dive into creative worlds full of story and wonder.</p>
+    <div class="mini-tags">
+      <span class="mini-tag">Reading Manhwa</span>
+      <span class="mini-tag">Gaming</span>
+      <span class="mini-tag">Movies</span>
+    </div>
+  </div>
+
+  <div class="avatar-frame">
+    <img width = '900' height = '150'src = "assets/images/elemeenhappy.png" alt = "elemen2">
+  </div>
+</section>
+
+<section class="hobby-section alt">
+  <div class="hobby-inner">
+
+    <div class="manhwa-grid">
+
+      <div class="img-card" > <img src = "assets/images/manhwa2.jpeg" alt = 'manhwa1'> </div>
+
+      <div class="img-card" > <img src = "assets/images/manhwa3.jpeg" alt = 'manhwa2'> </div>
+
+      <div class="img-card" > <img src = "assets/images/manhwa1.jpeg" alt = 'manhwa3'> </div>
+
+      <div class="img-card" > <img src = "assets/images/manhwa4.jpeg" alt = 'manhwa4'> </div>
+
+    </div>
+
+    <div>
+      <div class="hobby-number">01</div>
+      <h2 class="hobby-title">Reading<br/>Manhwa</h2>
+      <p class="hobby-desc">
+        I enjoy reading manhwa because of its engaging stories, unique art styles, and interesting character development.
+        It's one of my favorite ways to relax and enjoy creative storytelling that transports me to incredible new worlds.
+      </p>
+      <div class="hobby-pills">
+        <span class="hobby-pill">Romance</span>
+        <span class="hobby-pill">Fantasy</span>
+        <span class="hobby-pill">Reincarnation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="hobby-section main">
+  <div class="hobby-inner reverse">
+
+    <div>
+      <div class="hobby-number">02</div>
+      <h2 class="hobby-title">Playing<br/>Competitive<br/>Game</h2>
+      <p class="hobby-desc">
+        I like playing competitive games such as Mobile Legends because they improve teamwork, strategy, communication, and quick decision-making skills while also being entertaining and challenging.
+      </p>
+      <div class="hobby-pills">
+        <span class="hobby-pill">Strategy</span>
+        <span class="hobby-pill">Team Play</span>
+        <span class="hobby-pill">Victory</span>
+      </div>
+    </div>
+
+    <div class="game-stack">
+
+      <div class="img-card" > <img src = "assets/images/game1.jpeg" alt = 'game1'> </div>
+      <div class="img-card" > <img src = "assets/images/game2.jpeg" alt = 'game2'> </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="hobby-section alt">
+  <div class="hobby-inner">
+
+    <div class="movie-stack">
+
+      <div class="img-card"><img src = "assets/images/film1.jpeg" alt = "film1"></div>
+      <div class="img-card"><img src = "assets/images/film2.jpeg" alt = "film1"></div>
+
+    </div>
+
+    <div>
+      <div class="hobby-number">03</div>
+      <h2 class="hobby-title">Watching<br/>Great<br/>Movies</h2>
+      <p class="hobby-desc">
+        I enjoy watching well-made movies that have strong storytelling, emotional depth, and impressive visuals. Movies often give me inspiration, new perspectives, and creative ideas.
+      </p>
+      <div class="hobby-pills">
+        <span class="hobby-pill">Action</span>
+        <span class="hobby-pill">Family</span>
+        <span class="hobby-pill">Fantasy</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+	<footer id="contact">
+		<h2>Find me on<br>
+		<a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></h2>	
+		<p>designed by Suci Ramadhani</p>
+		</footer>
+
+
+</body>
+</html>

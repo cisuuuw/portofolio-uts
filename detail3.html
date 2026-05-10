@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Organization</title>
+	<link rel="stylesheet" href="css.css" type="text/css">
+	<link rel="stylesheet" href="styles.css" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+	<style>
+
+    * { 
+		margin: 0; 
+		padding: 0; 
+		box-sizing: border-box; 
+	}
+
+    .page-header { 
+		position: relative; 
+	}
+
+    .page-header img { 
+		width: 100%; 
+		height: 420px; 
+		object-fit: cover; 
+		display: block; 
+	}
+
+    .page-header-overlay {
+      position: absolute; 
+	  inset: 0;
+      background: linear-gradient(to bottom, rgba(61,43,53,0.05), rgba(61,43,53,0.55));
+    }
+
+    .page-header-title {
+      position: absolute; 
+	  bottom: 40px; 
+	  left: 50%; 
+	  transform: translateX(-50%);
+      text-align: center; 
+	  color: #ffffff;
+    }
+
+    .page-header-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .page-header-title p {
+      font-family: 'Pacifico', cursive; font-size: 0.9rem;
+      margin-top: 8px; opacity: 0.9; letter-spacing: 0.1em;
+    }
+
+    .page-content {
+		max-width: 860px; 
+		margin: 0 auto; 
+		padding: 0 5% 80px; 
+	}
+
+    .content-block {
+		padding: 50px 0; 
+		border-bottom: 1px solid #fcd5df; 
+	}
+    .content-block:last-child { 
+		border-bottom: none; 
+	}
+    .content-block.tinted {
+      background: #fdeef3; 
+	  border-radius: 16px;
+      padding: 40px; 
+	  border-bottom: none; 
+	  margin-bottom: 8px;
+    }
+
+    .block-tag {
+      display: inline-block; 
+	  font-family: 'Pacifico', 
+	  cursive;
+      font-size: 0.75rem; 
+	  color: #e8789a;
+      background: #fdeef3; 
+	  border-radius: 50px;
+      padding: 4px 14px; 
+	  margin-bottom: 12px;
+    }
+    .content-block.tinted .block-tag {
+		background: #ffffff; 
+	}
+
+    .content-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); 
+	  font-weight: 700;
+      color: #3d2b35; 
+	  margin-bottom: 16px; 
+	  line-height: 1.25;
+    }
+    .content-block p {
+		font-size: 1rem; 
+		color: #7a4f5e; 
+		line-height: 1.85; 
+		margin-bottom: 12px; 
+	}
+
+    .content-block ul {
+		list-style: none; 
+		padding: 0; 
+		margin-top: 12px; 
+	}
+    .content-block ul li {
+      font-size: 1rem; 
+	  color: #7a4f5e; 
+	  line-height: 1.8;
+      padding: 6px 0 6px 22px; 
+	  position: relative;
+    }
+    .content-block ul li::before {
+      content: '♡'; 
+	  position: absolute; 
+	  left: 0;
+      color: #e8789a; 
+	  font-size: 0.75rem; 
+	  top: 9px;
+    }
+
+    .project-slider {
+      position: relative; 
+	  width: 100%; 
+	  overflow: hidden;
+      border-radius: 16px; 
+	  box-shadow: 0 10px 32px rgba(232,120,154,0.18);
+      margin-top: 16px;
+    }
+    .slider-container {
+		display: flex; 
+		transition: transform 0.5s ease; 
+		width: 300%; 
+	}
+    .slider-slide { 
+		width: 33.33%; 
+		flex-shrink: 0; 
+	}
+    .slider-slide img { 
+		width: 100%; 
+		height: 420px; 
+		object-fit: cover; 
+		display: block; 
+		background-color: #76442d; 
+	}
+    .slider-controls {
+      position: absolute; 
+	  bottom: 16px; 
+	  left: 50%;
+      transform: translateX(-50%); 
+	  display: flex; 
+	  gap: 8px;
+    }
+    .slider-dot { 
+		width: 9px; 
+		height: 9px; 
+		background-color: rgba(255,255,255,0.55); 
+		border-radius: 50%; cursor: pointer; 
+	}
+    .slider-toggle { display: none; }
+    #slide1:checked ~ .slider-container { transform: translateX(0); }
+    #slide2:checked ~ .slider-container { transform: translateX(-33.33%); }
+    #slide3:checked ~ .slider-container { transform: translateX(-66.66%); }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html#contact">contact</a></li>
+      <li class="empty"></li>
+      <li><a href="profil.html">profil</a></li>
+      <li><a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></li>
+      <li>linkedin</li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <img src="assets/images/hima.jpeg" alt="Hima">
+    <div class="page-header-overlay"></div>
+    <div class="page-header-title">
+      <h1>Organization</h1>
+    </div>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> <span>/ Organization</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="content-block">
+      <span class="block-tag">✦ Organizational Experience</span>
+     <h2>Organizational Experience</h2>
+		<p>Being part of the Informatics Student Association has given me valuable experience in teamwork and turning ideas into real, impactful activities. I have been involved in various processes, from planning to execution.<br>I was also entrusted as a treasurer for Dies Natalis and Informatics Workshop events, where I was responsible for managing budgets, recording financial transactions, and ensuring transparency and accuracy in the use of funds throughout the events.
+			<br>Through these experiences, I developed a stronger sense of responsibility, improved my communication skills, and gained a deeper understanding of effective teamwork. For me, an organization is not just a place to contribute, but also a space to grow—both in skills and mindset.</p>
+
+    <div class="content-block tinted">
+      <span class="block-tag">✦ Learning Process & Involvement</span>
+      <h2>Learning Process & Involvement</h2>
+		<p>During my time in the organization, I was actively involved in:</p>
+		<ul>
+			<li>Participating in planning programs and event activities</li>
+			<li>Managing event finances as a treasurer</li>
+			<li>Handling challenges during event execution</li>
+			<li>Communicating and coordinating with team members and stakeholders</li>
+			<li>Evaluating activities for continuous improvement</li>
+		</ul>
+    </div>
+
+    <div class="content-block">
+      <span class="block-tag">✦ Collaboration Approach</span>
+		<h2>Collaboration Approach</h2>
+		<p>In carrying out my role within the organization, I applied the following approaches:</p>
+		<ul>
+			<li>Maintaining clear and effective communication</li>
+			<li>Prioritizing teamwork and mutual support</li>
+			<li>Managing time and responsibilities efficiently</li>
+			<li>Ensuring accuracy and transparency, especially in financial matter</li>
+			<li>Adapting to dynamic situations within the organization</li>
+		</ul>
+	</div>
+			
+    <div class="content-block tinted">
+      <span class="block-tag">✦ Growth & Achievements</span>
+   <h2>Growth & Achievements</h2>
+	<p>From my organizational experience, I have gained:</p>
+	<ul>
+		<li>Stronger teamwork and collaboration skills</li>
+		<li>Improved communication and coordination abilities</li>
+		<li>Greater sense of responsibility</li>
+		<li>Experience in managing event finances in a structured way</li>
+		<li>A more mature and growth-oriented mindset</li>
+	</ul>
+	</div>
+
+    <div class="content-block">
+      <span class="block-tag">✦ Gallery</span>
+      <h2>Gallery</h2>
+      <div class="project-slider">
+        <input type="radio" name="slider" id="slide1" class="slider-toggle" checked>
+        <input type="radio" name="slider" id="slide2" class="slider-toggle">
+        <input type="radio" name="slider" id="slide3" class="slider-toggle">
+        <div class="slider-container">
+          <div class="slider-slide"><img src="assets/images/hima1.jpeg" alt="hima1"></div>
+          <div class="slider-slide"><img src="assets/images/hima2.jpeg" alt="hima2"></div>
+          <div class="slider-slide"><img src="assets/images/hima3.jpeg" alt="hima3"></div>
+        </div>
+        <div class="slider-controls">
+          <label for="slide1" class="slider-dot"></label>
+          <label for="slide2" class="slider-dot"></label>
+          <label for="slide3" class="slider-dot"></label>
+        </div>
+      </div>
+    </div>
+    </div>
+
+
+
+	<footer id="contact">
+		<h2>See more activities on<br>
+		<a href="https://www.instagram.com/himatif.uindkpalu?igsh=MWQ4eTdrOTZxYXBwZw==" target="_blank">Informatics Student Association Instagram</a></h2>	
+		<p>designed by Suci Ramadhani</p>
+		</footer>
+</body>
+	</html>

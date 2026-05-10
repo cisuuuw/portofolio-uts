@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Photo Editing</title>
+	<link rel="stylesheet" href="css.css" type="text/css">
+	<link rel="stylesheet" href="styles.css" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+	<style>
+
+    * { 
+		margin: 0; 
+		padding: 0; 
+		box-sizing: border-box; 
+	}
+
+    .page-header { 
+		position: relative; 
+	}
+
+    .page-header img { 
+		width: 100%; 
+		height: 420px; 
+		object-fit: cover; 
+		display: block; 
+	}
+
+    .page-header-overlay {
+      position: absolute; 
+	  inset: 0;
+      background: linear-gradient(to bottom, rgba(61,43,53,0.05), rgba(61,43,53,0.55));
+    }
+
+    .page-header-title {
+      position: absolute; 
+	  bottom: 40px; 
+	  left: 50%; 
+	  transform: translateX(-50%);
+      text-align: center; 
+	  color: #ffffff;
+    }
+
+    .page-header-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .page-header-title p {
+      font-family: 'Pacifico', cursive; font-size: 0.9rem;
+      margin-top: 8px; opacity: 0.9; letter-spacing: 0.1em;
+    }
+
+    .page-content {
+		max-width: 860px; 
+		margin: 0 auto; 
+		padding: 0 5% 80px; 
+	}
+
+    .content-block {
+		padding: 50px 0; 
+		border-bottom: 1px solid #fcd5df; 
+	}
+    .content-block:last-child { 
+		border-bottom: none; 
+	}
+    .content-block.tinted {
+      background: #fdeef3; 
+	  border-radius: 16px;
+      padding: 40px; 
+	  border-bottom: none; 
+	  margin-bottom: 8px;
+    }
+
+    .block-tag {
+      display: inline-block; 
+	  font-family: 'Pacifico', 
+	  cursive;
+      font-size: 0.75rem; 
+	  color: #e8789a;
+      background: #fdeef3; 
+	  border-radius: 50px;
+      padding: 4px 14px; 
+	  margin-bottom: 12px;
+    }
+    .content-block.tinted .block-tag {
+		background: #ffffff; 
+	}
+
+    .content-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); 
+	  font-weight: 700;
+      color: #3d2b35; 
+	  margin-bottom: 16px; 
+	  line-height: 1.25;
+    }
+    .content-block p {
+		font-size: 1rem; 
+		color: #7a4f5e; 
+		line-height: 1.85; 
+		margin-bottom: 12px; 
+	}
+
+    .content-block ul {
+		list-style: none; 
+		padding: 0; 
+		margin-top: 12px; 
+	}
+    .content-block ul li {
+      font-size: 1rem; 
+	  color: #7a4f5e; 
+	  line-height: 1.8;
+      padding: 6px 0 6px 22px; 
+	  position: relative;
+    }
+    .content-block ul li::before {
+      content: '♡'; 
+	  position: absolute; 
+	  left: 0;
+      color: #e8789a; 
+	  font-size: 0.75rem; 
+	  top: 9px;
+    }
+
+    .project-slider {
+      position: relative; 
+	  width: 100%; 
+	  overflow: hidden;
+      border-radius: 16px; 
+	  box-shadow: 0 10px 32px rgba(232,120,154,0.18);
+      margin-top: 16px;
+    }
+    .slider-container {
+		display: flex; 
+		transition: transform 0.5s ease; 
+		width: 300%; 
+	}
+    .slider-slide { 
+		width: 33.33%; 
+		flex-shrink: 0; 
+	}
+    .slider-slide img { 
+		width: 100%; 
+		height: 420px; 
+		object-fit: cover; 
+		display: block; 
+		background-color: #76442d; 
+	}
+    .slider-controls {
+      position: absolute; 
+	  bottom: 16px; 
+	  left: 50%;
+      transform: translateX(-50%); 
+	  display: flex; 
+	  gap: 8px;
+    }
+    .slider-dot { 
+		width: 9px; 
+		height: 9px; 
+		background-color: rgba(255,255,255,0.55); 
+		border-radius: 50%; cursor: pointer; 
+	}
+    .slider-toggle { display: none; }
+    #slide1:checked ~ .slider-container { transform: translateX(0); }
+    #slide2:checked ~ .slider-container { transform: translateX(-33.33%); }
+    #slide3:checked ~ .slider-container { transform: translateX(-66.66%); }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html#contact">contact</a></li>
+      <li class="empty"></li>
+      <li><a href="profil.html">profil</a></li>
+      <li><a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></li>
+      <li>linkedin</li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <img src="assets/images/editing.jpeg" alt="Photo Editing">
+    <div class="page-header-overlay"></div>
+    <div class="page-header-title">
+      <h1>Turning Moments Into Meaningful Visuals</h1>
+    </div>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> <span>/ Photo Editing</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="content-block">
+      <span class="block-tag">✦ project overview</span>
+     <h2>Project Overview</h2>
+		<p>I have a strong passion for photo editing and enjoy transforming ordinary moments into more engaging and meaningful visuals. I am proficient in using Adobe Lightroom and Snapseed for retouching, color grading, lighting adjustments, and image manipulation as needed.<br>
+			My editing style is natural, clean, and aesthetic, with a strong focus on detail, composition, and color consistency. I believe that a good photo is not only seen—but also felt.</p>
+
+    <div class="content-block tinted">
+      <span class="block-tag">✦ research & discovery</span>
+      <h2>Research & Discovery</h2>
+			<p>My editing development process includes:</p>
+			<ul>
+				<li>Analyzing visual references and current photo editing trends</li>
+				<li>Experimenting with color grading to achieve a consistent tone</li>
+				<li>Observing composition and lighting in different types of photography</li>
+				<li>Testing edits across various conditions (indoor, outdoor, low light)</li>
+				<li>Continuously evaluating results to improve visual quality</li>
+			</ul>
+    </div>
+
+    <div class="content-block">
+      <span class="block-tag">✦ Editing Strategy</span>
+		<h2>Editing Strategy</h2>
+		<p>My editing development process includes:</p>
+			<ul>
+				<li>Maintaining a natural and non-overprocessed look</li>
+				<li>Creating harmonious and visually pleasing color tones</li>
+				<li>Enhancing details without losing the original character of the photo</li>
+				<li>Keeping consistent color grading for a strong visual identity</li>
+			</ul>
+	</div>
+			
+    <div class="content-block tinted">
+      <span class="block-tag">✦ Key Outcomes</span>
+    <h2>Key Outcomes</h2>
+	 <p>Results I aim to achieve through my editing process:</p>
+		<ul>
+			<li>Visually appealing photos without losing their natural feel</li>
+			<li>Improved image quality through balanced lighting and color</li>
+			<li>Consistent editing style across different types of photos</li>
+			<li>Increased visual appeal for personal and social media content</li>
+			<li>Stronger emotional impact in every image</li>
+		</ul>
+	</div>
+
+    <div class="content-block">
+      <span class="block-tag">✦ gallery Editing</span>
+      <h2>Gallery</h2>
+      <div class="project-slider">
+        <input type="radio" name="slider" id="slide1" class="slider-toggle" checked>
+        <input type="radio" name="slider" id="slide2" class="slider-toggle">
+        <input type="radio" name="slider" id="slide3" class="slider-toggle">
+        <div class="slider-container">
+          <div class="slider-slide"><img src="assets/images/editing1.jpeg" alt="editing1"></div>
+          <div class="slider-slide"><img src="assets/images/editing2.jpeg" alt="editing2"></div>
+          <div class="slider-slide"><img src="assets/images/editing3.jpeg" alt="editing3"></div>
+        </div>
+        <div class="slider-controls">
+          <label for="slide1" class="slider-dot"></label>
+          <label for="slide2" class="slider-dot"></label>
+          <label for="slide3" class="slider-dot"></label>
+        </div>
+      </div>
+    </div>
+    </div>
+
+
+
+	<footer id="contact">
+		<h2>Let’s connect<br>& see more edits<br>
+		<a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></h2>	
+		<p>designed by Suci Ramadhani</p>
+		</footer>
+</body>
+	</html>

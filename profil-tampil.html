@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Profil</title>
+	<link rel="stylesheet" href="css.css" type="text/css">
+	<link rel="stylesheet" href="styles.css" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #fdf6ee;
+      font-family: 'Nunito', sans-serif;
+      color: #3d2b35;
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      max-width: 680px;
+      margin: 60px auto;
+      padding: 0 5% 80px;
+    }
+
+    .page-heading { margin-bottom: 40px; }
+    .page-heading .tag {
+      display: inline-block;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.8rem;
+      color: #e8789a;
+      background: #fdeef3;
+      border: 1.5px solid #fcd5df;
+      border-radius: 50px;
+      padding: 4px 16px;
+      margin-bottom: 14px;
+    }
+    .page-heading h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; color: #3d2b35;
+      line-height: 1.2; margin-bottom: 10px;
+    }
+    .page-heading p { font-size: 0.95rem; color: #7a4f5e; line-height: 1.7; }
+
+    .result-card {
+      background: #ffffff;
+      border: 1.5px solid #fcd5df;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(232,120,154,0.1);
+      margin-bottom: 28px;
+    }
+
+    #profilResult ul { list-style: none; padding: 0; }
+
+    #profilResult ul li {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #fcd5df;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    #profilResult ul li:last-child { border-bottom: none; }
+
+    #profilResult ul li strong {
+      min-width: 100px;
+      font-weight: 700;
+      color: #e8789a;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-top: 2px;
+    }
+
+    #profilResult > p {
+      font-size: 0.95rem;
+      color: #7a4f5e;
+      line-height: 1.7;
+    }
+
+    .btn-back {
+      display: inline-block;
+      border: 1.5px solid #e8789a;
+      color: #e8789a;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html#contact">contact</a></li>
+      <li class="empty"></li>
+      <li><a href="profil.html">profil</a></li>
+      <li><a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></li>
+      <li>linkedin</li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="page-heading">
+      <span class="tag">✦ hasil input</span>
+      <h1>Profil Tersimpan</h1>
+      <p>Berikut hasil input data yang baru saja kamu simpan.</p>
+    </div>
+
+    <div class="result-card">
+      <div id="profilResult">
+        <p>Data belum tersedia. Silakan isi formulir terlebih dahulu.</p>
+      </div>
+    </div>
+
+    <a href="profil.html" class="btn-back">← Kembali ke Form</a>
+
+  </div>
+
+<footer id="contact">
+		<h2>Find me on<br>
+		<a href="https://www.instagram.com/soocaii_?igsh=amVwbjVhdWx4NTQ1" target="_blank">instagram</a></h2>	
+		<p>designed by Suci Ramadhani</p>
+</footer>
+
+  <script src="javascript.js"></script>
+
+</body>
+</html>
